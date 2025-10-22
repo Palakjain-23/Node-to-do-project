@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>list</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <%- include('nav') %>
+    
+    <div class="container">
+        <h1>Task List page</h1>
+        
+        <form action="/multi-del" method="post">
+            <button class="btn-sel">Delete Selected</button>
+        <ul >
+        <% for(let task=0;task<result.length;task++){%>
+            <li class="li-item">
+            <div><%=result[task].title%></div>
+            <div><%=result[task].description%></div>
+            <input type="checkbox" name="selectedtext" value ="<%= result[task]._id %>">
+            <a href="/delete-item/<%= result[task]._id%>" class="btn-del">Delete</a>
+            <a href="/update-item/<%= result[task]._id%>" class="btn-del">Update</a>
+            </li>
+        <% } %>    
+        </ul>
+        </form>
+    </div>
+</body>
+</html>
